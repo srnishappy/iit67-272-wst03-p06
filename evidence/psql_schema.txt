@@ -1,0 +1,90 @@
+=== PostgreSQL Tables (\dt) ===
+              List of relations
+ Schema |       Name       | Type  |  Owner   
+--------+------------------+-------+----------
+ public | diseases         | table | p06_user
+ public | patient_diseases | table | p06_user
+ public | patients         | table | p06_user
+(3 rows)
+
+
+=== Table: patients (\d+ patients) ===
+                                                                       Table "public.patients"
+    Column     |           Type           | Collation | Nullable |                   Default                    | Storage  | Compression | Stats target | Description 
+---------------+--------------------------+-----------+----------+----------------------------------------------+----------+-------------+--------------+-------------
+ patient_id    | integer                  |           | not null | nextval('patients_patient_id_seq'::regclass) | plain    |             |              | 
+ hn            | character varying(12)    |           | not null |                                              | extended |             |              | 
+ full_name     | character varying(120)   |           | not null |                                              | extended |             |              | 
+ date_of_birth | date                     |           | not null |                                              | plain    |             |              | 
+ gender        | character(1)             |           | not null |                                              | extended |             |              | 
+ phone         | character varying(20)    |           |          |                                              | extended |             |              | 
+ blood_type    | character varying(3)     |           |          |                                              | extended |             |              | 
+ created_at    | timestamp with time zone |           | not null | CURRENT_TIMESTAMP                            | plain    |             |              | 
+Indexes:
+    "patients_pkey" PRIMARY KEY, btree (patient_id)
+    "uq_patients_hn" UNIQUE CONSTRAINT, btree (hn)
+Check constraints:
+    "ck_patients_blood_type" CHECK (blood_type IS NULL OR (blood_type::text = ANY (ARRAY['A'::character varying, 'B'::character varying, 'AB'::character varying, 'O'::character varying]::text[])))
+    "ck_patients_dob" CHECK (date_of_birth >= '1900-01-01'::date AND date_of_birth <= CURRENT_DATE)
+    "ck_patients_full_name" CHECK (char_length(TRIM(BOTH FROM full_name)) >= 2)
+    "ck_patients_gender" CHECK (gender = ANY (ARRAY['M'::bpchar, 'F'::bpchar, 'O'::bpchar]))
+    "ck_patients_hn_format" CHECK (hn::text ~ '^HN-[0-9]{4,8}$'::text)
+Referenced by:
+    TABLE "patient_diseases" CONSTRAINT "fk_patient_diseases_patient" FOREIGN KEY (patient_id) REFERENCES patients(patient_id) ON UPDATE CASCADE ON DELETE RESTRICT
+Access method: heap
+
+
+=== Table: diseases (\d+ diseases) ===
+                                                                       Table "public.diseases"
+    Column    |           Type           | Collation | Nullable |                   Default                    | Storage  | Compression | Stats target | Description 
+--------------+--------------------------+-----------+----------+----------------------------------------------+----------+-------------+--------------+-------------
+ disease_id   | integer                  |           | not null | nextval('diseases_disease_id_seq'::regclass) | plain    |             |              | 
+ disease_code | character varying(16)    |           | not null |                                              | extended |             |              | 
+ disease_name | character varying(150)   |           | not null |                                              | extended |             |              | 
+ category     | character varying(60)    |           | not null |                                              | extended |             |              | 
+ is_chronic   | boolean                  |           | not null | false                                        | plain    |             |              | 
+ description  | text                     |           |          |                                              | extended |             |              | 
+ created_at   | timestamp with time zone |           | not null | CURRENT_TIMESTAMP                            | plain    |             |              | 
+Indexes:
+    "diseases_pkey" PRIMARY KEY, btree (disease_id)
+    "uq_diseases_code" UNIQUE CONSTRAINT, btree (disease_code)
+Check constraints:
+    "ck_diseases_category" CHECK (category::text = ANY (ARRAY['Infectious'::character varying, 'Chronic'::character varying, 'Respiratory'::character varying, 'Cardiovascular'::character varying, 'Metabolic'::character varying, 'Other'::character varying]::text[]))
+    "ck_diseases_code_format" CHECK (disease_code::text ~ '^[A-Z][0-9]{2}(\.[0-9A-Z]{1,4})?$'::text)
+    "ck_diseases_name" CHECK (char_length(TRIM(BOTH FROM disease_name)) >= 2)
+Referenced by:
+    TABLE "patient_diseases" CONSTRAINT "fk_patient_diseases_disease" FOREIGN KEY (disease_id) REFERENCES diseases(disease_id) ON UPDATE CASCADE ON DELETE RESTRICT
+Access method: heap
+
+
+=== Table: patient_diseases (\d+ patient_diseases) ===
+                                                                       Table "public.patient_diseases"
+     Column     |           Type           | Collation | Nullable |                       Default                       | Storage  | Compression | Stats target | Description 
+----------------+--------------------------+-----------+----------+-----------------------------------------------------+----------+-------------+--------------+-------------
+ record_id      | integer                  |           | not null | nextval('patient_diseases_record_id_seq'::regclass) | plain    |             |              | 
+ patient_id     | integer                  |           | not null |                                                     | plain    |             |              | 
+ disease_id     | integer                  |           | not null |                                                     | plain    |             |              | 
+ diagnosed_date | date                     |           | not null |                                                     | plain    |             |              | 
+ severity       | character varying(10)    |           | not null |                                                     | extended |             |              | 
+ status         | character varying(12)    |           | not null | 'active'::character varying                         | extended |             |              | 
+ recovered_date | date                     |           |          |                                                     | plain    |             |              | 
+ notes          | text                     |           |          |                                                     | extended |             |              | 
+ created_at     | timestamp with time zone |           | not null | CURRENT_TIMESTAMP                                   | plain    |             |              | 
+ updated_at     | timestamp with time zone |           | not null | CURRENT_TIMESTAMP                                   | plain    |             |              | 
+Indexes:
+    "patient_diseases_pkey" PRIMARY KEY, btree (record_id)
+    "idx_patient_diseases_disease_id" btree (disease_id)
+    "idx_patient_diseases_patient_id" btree (patient_id)
+    "uq_active_patient_disease" UNIQUE, btree (patient_id, disease_id) WHERE status::text = 'active'::text
+    "uq_patient_disease_date" UNIQUE CONSTRAINT, btree (patient_id, disease_id, diagnosed_date)
+Check constraints:
+    "ck_pd_diagnosed_date" CHECK (diagnosed_date <= CURRENT_DATE)
+    "ck_pd_recovered_after_diagnosed" CHECK (recovered_date IS NULL OR recovered_date >= diagnosed_date)
+    "ck_pd_recovered_date_status" CHECK (status::text = 'recovered'::text AND recovered_date IS NOT NULL OR status::text <> 'recovered'::text AND recovered_date IS NULL)
+    "ck_pd_severity" CHECK (severity::text = ANY (ARRAY['mild'::character varying, 'moderate'::character varying, 'severe'::character varying, 'critical'::character varying]::text[]))
+    "ck_pd_status" CHECK (status::text = ANY (ARRAY['active'::character varying, 'recovered'::character varying, 'chronic'::character varying, 'cancelled'::character varying]::text[]))
+Foreign-key constraints:
+    "fk_patient_diseases_disease" FOREIGN KEY (disease_id) REFERENCES diseases(disease_id) ON UPDATE CASCADE ON DELETE RESTRICT
+    "fk_patient_diseases_patient" FOREIGN KEY (patient_id) REFERENCES patients(patient_id) ON UPDATE CASCADE ON DELETE RESTRICT
+Access method: heap
+

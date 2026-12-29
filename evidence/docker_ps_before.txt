@@ -1,0 +1,8 @@
+$ docker compose ps
+NAME           IMAGE                         COMMAND                  SERVICE   CREATED          STATUS                   PORTS
+p06_fastapi    iit67-272-wst03-p06-backend   "uvicorn app.main:ap…"   backend   9 seconds ago    Up 2 seconds             0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp
+p06_postgres   postgres:16-alpine            "docker-entrypoint.s…"   db        12 seconds ago   Up 8 seconds (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+
+$ docker volume ls --filter name=p06_pgdata
+DRIVER    VOLUME NAME
+local     p06_pgdata

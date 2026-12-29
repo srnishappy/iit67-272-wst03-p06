@@ -1,0 +1,645 @@
+[
+  {
+    "tc_id": "TC-01",
+    "req_id": "FR-01",
+    "title": "Create Patient (สำเร็จ)",
+    "method": "POST",
+    "url": "http://localhost:8000/api/v1/patients",
+    "request_body": {
+      "hn": "HN-0101",
+      "full_name": "กิตติพงษ์ แสงทอง",
+      "date_of_birth": "1998-07-15",
+      "gender": "M",
+      "phone": "082-333-4444",
+      "blood_type": "B"
+    },
+    "expected_status": 201,
+    "actual_status": 201,
+    "response_body": {
+      "patient_id": 4,
+      "hn": "HN-0101",
+      "full_name": "กิตติพงษ์ แสงทอง",
+      "date_of_birth": "1998-07-15",
+      "gender": "M",
+      "phone": "082-333-4444",
+      "blood_type": "B",
+      "created_at": "2026-12-29T10:10:09.734080Z"
+    },
+    "verification": {
+      "method": "GET",
+      "path": "/api/v1/patients/4",
+      "status": 200,
+      "body": {
+        "patient_id": 4,
+        "hn": "HN-0101",
+        "full_name": "กิตติพงษ์ แสงทอง",
+        "date_of_birth": "1998-07-15",
+        "gender": "M",
+        "phone": "082-333-4444",
+        "blood_type": "B",
+        "created_at": "2026-12-29T10:10:09.734080Z"
+      }
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-02",
+    "req_id": "FR-02",
+    "title": "Read Patient List / Search (สำเร็จ)",
+    "method": "GET",
+    "url": "http://localhost:8000/api/v1/patients?search=HN-0101",
+    "request_body": null,
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": [
+      {
+        "patient_id": 4,
+        "hn": "HN-0101",
+        "full_name": "กิตติพงษ์ แสงทอง",
+        "date_of_birth": "1998-07-15",
+        "gender": "M",
+        "phone": "082-333-4444",
+        "blood_type": "B",
+        "created_at": "2026-12-29T10:10:09.734080Z"
+      }
+    ],
+    "verification": null,
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-03",
+    "req_id": "FR-03",
+    "title": "Update Patient (สำเร็จ)",
+    "method": "PUT",
+    "url": "http://localhost:8000/api/v1/patients/4",
+    "request_body": {
+      "full_name": "กิตติพงษ์ แสงทอง (อัปเดต)",
+      "date_of_birth": "1998-07-15",
+      "gender": "M",
+      "phone": "082-999-8888",
+      "blood_type": "AB"
+    },
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": {
+      "patient_id": 4,
+      "hn": "HN-0101",
+      "full_name": "กิตติพงษ์ แสงทอง (อัปเดต)",
+      "date_of_birth": "1998-07-15",
+      "gender": "M",
+      "phone": "082-999-8888",
+      "blood_type": "AB",
+      "created_at": "2026-12-29T10:10:09.734080Z"
+    },
+    "verification": {
+      "method": "GET",
+      "path": "/api/v1/patients/4",
+      "status": 200,
+      "body": {
+        "patient_id": 4,
+        "hn": "HN-0101",
+        "full_name": "กิตติพงษ์ แสงทอง (อัปเดต)",
+        "date_of_birth": "1998-07-15",
+        "gender": "M",
+        "phone": "082-999-8888",
+        "blood_type": "AB",
+        "created_at": "2026-12-29T10:10:09.734080Z"
+      }
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-04",
+    "req_id": "FR-04",
+    "title": "Delete Patient ที่ไม่มีประวัติอ้างอิง (สำเร็จ)",
+    "method": "DELETE",
+    "url": "http://localhost:8000/api/v1/patients/4",
+    "request_body": null,
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": {
+      "message": "ลบข้อมูลผู้ป่วยรหัส 4 เรียบร้อยแล้ว",
+      "deleted_patient_id": 4
+    },
+    "verification": {
+      "method": "GET",
+      "path": "/api/v1/patients/4",
+      "status": 404,
+      "body": {
+        "error_layer": "business_rule",
+        "error_code": "PATIENT_NOT_FOUND",
+        "detail": "ไม่พบข้อมูลผู้ป่วยรหัส 4"
+      }
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-05",
+    "req_id": "FR-05",
+    "title": "Create Disease (สำเร็จ)",
+    "method": "POST",
+    "url": "http://localhost:8000/api/v1/diseases",
+    "request_body": {
+      "disease_code": "A90",
+      "disease_name": "Dengue Fever",
+      "category": "Infectious",
+      "is_chronic": false,
+      "description": "โรคไข้เลือดออกจากไวรัสเดงกี"
+    },
+    "expected_status": 201,
+    "actual_status": 201,
+    "response_body": {
+      "disease_id": 4,
+      "disease_code": "A90",
+      "disease_name": "Dengue Fever",
+      "category": "Infectious",
+      "is_chronic": false,
+      "description": "โรคไข้เลือดออกจากไวรัสเดงกี",
+      "created_at": "2026-12-29T10:10:09.779365Z"
+    },
+    "verification": {
+      "method": "GET",
+      "path": "/api/v1/diseases/4",
+      "status": 200,
+      "body": {
+        "disease_id": 4,
+        "disease_code": "A90",
+        "disease_name": "Dengue Fever",
+        "category": "Infectious",
+        "is_chronic": false,
+        "description": "โรคไข้เลือดออกจากไวรัสเดงกี",
+        "created_at": "2026-12-29T10:10:09.779365Z"
+      }
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-06",
+    "req_id": "FR-06",
+    "title": "Read Disease List / Filter (สำเร็จ)",
+    "method": "GET",
+    "url": "http://localhost:8000/api/v1/diseases?category=Infectious",
+    "request_body": null,
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": [
+      {
+        "disease_id": 4,
+        "disease_code": "A90",
+        "disease_name": "Dengue Fever",
+        "category": "Infectious",
+        "is_chronic": false,
+        "description": "โรคไข้เลือดออกจากไวรัสเดงกี",
+        "created_at": "2026-12-29T10:10:09.779365Z"
+      }
+    ],
+    "verification": null,
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-07",
+    "req_id": "FR-07",
+    "title": "Update Disease (สำเร็จ)",
+    "method": "PUT",
+    "url": "http://localhost:8000/api/v1/diseases/4",
+    "request_body": {
+      "disease_name": "Dengue Fever (Classic)",
+      "category": "Infectious",
+      "is_chronic": false,
+      "description": "โรคไข้เลือดออกชนิดคลาสสิก พาหะโดยยุงลาย"
+    },
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": {
+      "disease_id": 4,
+      "disease_code": "A90",
+      "disease_name": "Dengue Fever (Classic)",
+      "category": "Infectious",
+      "is_chronic": false,
+      "description": "โรคไข้เลือดออกชนิดคลาสสิก พาหะโดยยุงลาย",
+      "created_at": "2026-12-29T10:10:09.779365Z"
+    },
+    "verification": {
+      "method": "GET",
+      "path": "/api/v1/diseases/4",
+      "status": 200,
+      "body": {
+        "disease_id": 4,
+        "disease_code": "A90",
+        "disease_name": "Dengue Fever (Classic)",
+        "category": "Infectious",
+        "is_chronic": false,
+        "description": "โรคไข้เลือดออกชนิดคลาสสิก พาหะโดยยุงลาย",
+        "created_at": "2026-12-29T10:10:09.779365Z"
+      }
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-08",
+    "req_id": "FR-08",
+    "title": "Delete Disease ที่ไม่มีประวัติอ้างอิง (สำเร็จ)",
+    "method": "DELETE",
+    "url": "http://localhost:8000/api/v1/diseases/4",
+    "request_body": null,
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": {
+      "message": "ลบข้อมูลโรครหัส 4 เรียบร้อยแล้ว",
+      "deleted_disease_id": 4
+    },
+    "verification": {
+      "method": "GET",
+      "path": "/api/v1/diseases/4",
+      "status": 404,
+      "body": {
+        "error_layer": "business_rule",
+        "error_code": "DISEASE_NOT_FOUND",
+        "detail": "ไม่พบข้อมูลโรครหัส 4"
+      }
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-09",
+    "req_id": "FR-09",
+    "title": "Create Patient_Disease ในตารางเชื่อม (สำเร็จ)",
+    "method": "POST",
+    "url": "http://localhost:8000/api/v1/patient-diseases",
+    "request_body": {
+      "patient_id": 3,
+      "disease_id": 3,
+      "diagnosed_date": "2026-03-10",
+      "severity": "moderate",
+      "status": "active",
+      "notes": "ตรวจพบความดันสูง 150/95 mmHg เริ่มปรับพฤติกรรม"
+    },
+    "expected_status": 201,
+    "actual_status": 201,
+    "response_body": {
+      "record_id": 4,
+      "patient_id": 3,
+      "patient_hn": "HN-0003",
+      "patient_name": "วิชัย มั่นคง",
+      "disease_id": 3,
+      "disease_code": "I10",
+      "disease_name": "Essential Hypertension",
+      "disease_category": "Cardiovascular",
+      "diagnosed_date": "2026-03-10",
+      "severity": "moderate",
+      "status": "active",
+      "recovered_date": null,
+      "notes": "ตรวจพบความดันสูง 150/95 mmHg เริ่มปรับพฤติกรรม",
+      "created_at": "2026-12-29T10:10:09.813779Z",
+      "updated_at": "2026-12-29T10:10:09.813779Z"
+    },
+    "verification": null,
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-10",
+    "req_id": "FR-10",
+    "title": "Read ตารางเชื่อมพร้อมข้อมูลจาก Patients และ Diseases (JOIN)",
+    "method": "GET",
+    "url": "http://localhost:8000/api/v1/patient-diseases?patient_id=3",
+    "request_body": null,
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": [
+      {
+        "record_id": 4,
+        "patient_id": 3,
+        "patient_hn": "HN-0003",
+        "patient_name": "วิชัย มั่นคง",
+        "disease_id": 3,
+        "disease_code": "I10",
+        "disease_name": "Essential Hypertension",
+        "disease_category": "Cardiovascular",
+        "diagnosed_date": "2026-03-10",
+        "severity": "moderate",
+        "status": "active",
+        "recovered_date": null,
+        "notes": "ตรวจพบความดันสูง 150/95 mmHg เริ่มปรับพฤติกรรม",
+        "created_at": "2026-12-29T10:10:09.813779Z",
+        "updated_at": "2026-12-29T10:10:09.813779Z"
+      }
+    ],
+    "verification": null,
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-11",
+    "req_id": "FR-11",
+    "title": "Update ตารางเชื่อม (เปลี่ยนสถานะเป็น recovered พร้อมวันที่หาย)",
+    "method": "PATCH",
+    "url": "http://localhost:8000/api/v1/patient-diseases/4",
+    "request_body": {
+      "severity": "mild",
+      "status": "recovered",
+      "recovered_date": "2026-03-20",
+      "notes": "ความดันกลับสู่เกณฑ์ปกติหลังควบคุมอาหาร"
+    },
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": {
+      "record_id": 4,
+      "patient_id": 3,
+      "patient_hn": "HN-0003",
+      "patient_name": "วิชัย มั่นคง",
+      "disease_id": 3,
+      "disease_code": "I10",
+      "disease_name": "Essential Hypertension",
+      "disease_category": "Cardiovascular",
+      "diagnosed_date": "2026-03-10",
+      "severity": "mild",
+      "status": "recovered",
+      "recovered_date": "2026-03-20",
+      "notes": "ความดันกลับสู่เกณฑ์ปกติหลังควบคุมอาหาร",
+      "created_at": "2026-12-29T10:10:09.813779Z",
+      "updated_at": "2026-12-29T10:10:09.838510Z"
+    },
+    "verification": {
+      "method": "GET",
+      "path": "/api/v1/patient-diseases/4",
+      "status": 200,
+      "body": {
+        "record_id": 4,
+        "patient_id": 3,
+        "patient_hn": "HN-0003",
+        "patient_name": "วิชัย มั่นคง",
+        "disease_id": 3,
+        "disease_code": "I10",
+        "disease_name": "Essential Hypertension",
+        "disease_category": "Cardiovascular",
+        "diagnosed_date": "2026-03-10",
+        "severity": "mild",
+        "status": "recovered",
+        "recovered_date": "2026-03-20",
+        "notes": "ความดันกลับสู่เกณฑ์ปกติหลังควบคุมอาหาร",
+        "created_at": "2026-12-29T10:10:09.813779Z",
+        "updated_at": "2026-12-29T10:10:09.838510Z"
+      }
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-12",
+    "req_id": "FR-12",
+    "title": "Delete (Soft Cancel) ตารางเชื่อม -> status='cancelled' และซ่อนจาก list ปกติ",
+    "method": "DELETE",
+    "url": "http://localhost:8000/api/v1/patient-diseases/5",
+    "request_body": null,
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": {
+      "record_id": 5,
+      "patient_id": 3,
+      "patient_hn": "HN-0003",
+      "patient_name": "วิชัย มั่นคง",
+      "disease_id": 1,
+      "disease_code": "J10.1",
+      "disease_name": "Influenza",
+      "disease_category": "Respiratory",
+      "diagnosed_date": "2026-03-18",
+      "severity": "mild",
+      "status": "cancelled",
+      "recovered_date": null,
+      "notes": "บันทึกผิดรายการ เตรียมทดสอบยกเลิก",
+      "created_at": "2026-12-29T10:10:09.851620Z",
+      "updated_at": "2026-12-29T10:10:09.866540Z"
+    },
+    "verification": {
+      "get_by_id": {
+        "status": 200,
+        "record_status": "cancelled"
+      },
+      "hidden_in_default_list": true
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-13",
+    "req_id": "FR-01",
+    "title": "Validation Fail (hn ผิดรูปแบบ, full_name สั้น, gender ผิด)",
+    "method": "POST",
+    "url": "http://localhost:8000/api/v1/patients",
+    "request_body": {
+      "hn": "BADHN",
+      "full_name": "A",
+      "date_of_birth": "1995-01-01",
+      "gender": "X"
+    },
+    "expected_status": 422,
+    "actual_status": 422,
+    "response_body": {
+      "error_layer": "validation",
+      "error_code": "VALIDATION_ERROR",
+      "detail": "ข้อมูลนำเข้าไม่ผ่านการตรวจสอบรูปแบบหรือเงื่อนไขพื้นฐาน",
+      "errors": [
+        {
+          "field": "body.hn",
+          "message": "String should match pattern '^HN-[0-9]{4,8}$'",
+          "type": "string_pattern_mismatch"
+        },
+        {
+          "field": "body.full_name",
+          "message": "String should have at least 2 characters",
+          "type": "string_too_short"
+        },
+        {
+          "field": "body.gender",
+          "message": "Input should be 'M', 'F' or 'O'",
+          "type": "literal_error"
+        }
+      ]
+    },
+    "verification": null,
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-14",
+    "req_id": "FR-09",
+    "title": "อ้างรหัสผู้ป่วยที่ไม่มีอยู่จริง (Non-existent FK -> 404)",
+    "method": "POST",
+    "url": "http://localhost:8000/api/v1/patient-diseases",
+    "request_body": {
+      "patient_id": 9999,
+      "disease_id": 1,
+      "diagnosed_date": "2026-03-10",
+      "severity": "mild",
+      "status": "active"
+    },
+    "expected_status": 404,
+    "actual_status": 404,
+    "response_body": {
+      "error_layer": "business_rule",
+      "error_code": "PATIENT_NOT_FOUND",
+      "detail": "ไม่พบผู้ป่วยรหัส 9999 ไม่สามารถบันทึกประวัติโรคได้"
+    },
+    "verification": null,
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-15",
+    "req_id": "BR-02",
+    "title": "ผิดกติกาธุรกิจ: บันทึกโรคเดิมสถานะ active ซ้อนกัน (HTTP 409)",
+    "method": "POST",
+    "url": "http://localhost:8000/api/v1/patient-diseases",
+    "request_body": {
+      "patient_id": 2,
+      "disease_id": 1,
+      "diagnosed_date": "2026-03-12",
+      "severity": "moderate",
+      "status": "active"
+    },
+    "expected_status": 409,
+    "actual_status": 409,
+    "response_body": {
+      "error_layer": "business_rule",
+      "error_code": "ACTIVE_DIAGNOSIS_EXISTS",
+      "detail": "ผู้ป่วยรหัส 2 ยังมีประวัติโรค J10.1 ในสถานะ active อยู่แล้ว (record_id=3) กรุณาปิดเคสเดิมก่อนบันทึกใหม่ (BR-02)"
+    },
+    "verification": {
+      "rows_before": 1,
+      "rows_after": 1
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-16",
+    "req_id": "BR-04",
+    "title": "ผิดกติกาธุรกิจ: วันที่วินิจฉัยเกิดก่อนวันเกิดผู้ป่วย (HTTP 400)",
+    "method": "POST",
+    "url": "http://localhost:8000/api/v1/patient-diseases",
+    "request_body": {
+      "patient_id": 2,
+      "disease_id": 2,
+      "diagnosed_date": "1990-01-01",
+      "severity": "mild",
+      "status": "active"
+    },
+    "expected_status": 400,
+    "actual_status": 400,
+    "response_body": {
+      "error_layer": "business_rule",
+      "error_code": "DIAGNOSED_BEFORE_BIRTH",
+      "detail": "วันที่วินิจฉัย (1990-01-01) ต้องไม่เกิดก่อนวันเกิดของผู้ป่วย (1995-08-22) (BR-04)"
+    },
+    "verification": null,
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-17",
+    "req_id": "BR-03",
+    "title": "ลบ Patient ที่ยังมีประวัติอ้างอิง -> ปฏิเสธด้วย FK ON DELETE RESTRICT (409)",
+    "method": "DELETE",
+    "url": "http://localhost:8000/api/v1/patients/1",
+    "request_body": null,
+    "expected_status": 409,
+    "actual_status": 409,
+    "response_body": {
+      "error_layer": "database",
+      "error_code": "REFERENCED_RECORD_EXISTS",
+      "detail": "ไม่สามารถลบข้อมูลหลักได้ เนื่องจากยังมีประวัติการวินิจฉัยในตาราง patient_diseases อ้างอิงอยู่ (BR-03: ON DELETE RESTRICT)",
+      "constraint": "fk_patient_diseases_patient"
+    },
+    "verification": {
+      "patient_still_exists": true,
+      "hn": "HN-0001"
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-18",
+    "req_id": "BR-03",
+    "title": "ลบ Disease ที่ยังมีประวัติอ้างอิง -> ปฏิเสธด้วย FK ON DELETE RESTRICT (409)",
+    "method": "DELETE",
+    "url": "http://localhost:8000/api/v1/diseases/1",
+    "request_body": null,
+    "expected_status": 409,
+    "actual_status": 409,
+    "response_body": {
+      "error_layer": "database",
+      "error_code": "REFERENCED_RECORD_EXISTS",
+      "detail": "ไม่สามารถลบข้อมูลหลักได้ เนื่องจากยังมีประวัติการวินิจฉัยในตาราง patient_diseases อ้างอิงอยู่ (BR-03: ON DELETE RESTRICT)",
+      "constraint": "fk_patient_diseases_disease"
+    },
+    "verification": {
+      "disease_still_exists": true,
+      "disease_code": "J10.1"
+    },
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-19",
+    "req_id": "BR-05",
+    "title": "แก้ไขรายการวินิจฉัยที่ถูกยกเลิกไปแล้ว (HTTP 409)",
+    "method": "PATCH",
+    "url": "http://localhost:8000/api/v1/patient-diseases/5",
+    "request_body": {
+      "notes": "ลองแก้ไขรายการที่ถูกยกเลิกไปแล้ว"
+    },
+    "expected_status": 409,
+    "actual_status": 409,
+    "response_body": {
+      "error_layer": "business_rule",
+      "error_code": "RECORD_ALREADY_CANCELLED",
+      "detail": "รายการวินิจฉัยรหัส 5 ถูกยกเลิกไปแล้ว ไม่สามารถแก้ไขได้ (BR-05)"
+    },
+    "verification": null,
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-20a",
+    "req_id": "NFR-03",
+    "title": "สร้างข้อมูลก่อนหยุด Docker เพื่อทดสอบ Volume Persistence",
+    "method": "POST",
+    "url": "http://localhost:8000/api/v1/patients",
+    "request_body": {
+      "hn": "HN-9001",
+      "full_name": "ทดสอบ คงอยู่ถาวร",
+      "date_of_birth": "2000-01-15",
+      "gender": "F",
+      "phone": "080-900-1000",
+      "blood_type": "O"
+    },
+    "expected_status": 201,
+    "actual_status": 201,
+    "response_body": {
+      "patient_id": 5,
+      "hn": "HN-9001",
+      "full_name": "ทดสอบ คงอยู่ถาวร",
+      "date_of_birth": "2000-01-15",
+      "gender": "F",
+      "phone": "080-900-1000",
+      "blood_type": "O",
+      "created_at": "2026-12-29T10:10:09.923608Z"
+    },
+    "verification": null,
+    "status": "Pass"
+  },
+  {
+    "tc_id": "TC-20b",
+    "req_id": "NFR-03",
+    "title": "อ่านข้อมูลเดิมหลัง docker compose down และ up -d ด้วย volume เดิม",
+    "method": "GET",
+    "url": "http://localhost:8000/api/v1/patients/5",
+    "request_body": null,
+    "expected_status": 200,
+    "actual_status": 200,
+    "response_body": {
+      "patient_id": 5,
+      "hn": "HN-9001",
+      "full_name": "ทดสอบ คงอยู่ถาวร",
+      "date_of_birth": "2000-01-15",
+      "gender": "F",
+      "phone": "080-900-1000",
+      "blood_type": "O",
+      "created_at": "2026-12-29T10:10:09.923608Z"
+    },
+    "verification": {
+      "persisted_hn": "HN-9001"
+    },
+    "status": "Pass"
+  }
+]
